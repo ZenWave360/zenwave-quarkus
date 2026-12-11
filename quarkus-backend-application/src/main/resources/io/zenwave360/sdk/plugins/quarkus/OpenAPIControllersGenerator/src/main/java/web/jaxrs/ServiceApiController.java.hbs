@@ -79,19 +79,22 @@ public class {{serviceName}}ApiController {
     {{~else if isBlobResponse}}
         var bytes = {{TODO}}{{asInstanceName serviceMethod.serviceName}}.{{serviceCall operation}};
         {{~#if returnTypeIsOptional}}
-        if (bytes.isEmpty()) {
+        if (bytes == null) {
             return Response.status(404).build();
         }
         {{~/if}}
         return Response.status({{statusCode}})
                 .type(MediaType.APPLICATION_OCTET_STREAM)
                 .header("Content-Disposition", "inline") // or attachment; filename=example.pdf
-                .entity(bytes{{#if returnTypeIsOptional}}.get(){{/if}})
+                .entity(bytes)
                 .build();
     {{~else if isPrimitiveResponse}}
         var result = {{TODO}}{{asInstanceName serviceMethod.serviceName}}.{{serviceCall operation}};
         {{~#if returnTypeIsOptional}}
-        return result.map(value -> Response.status({{statusCode}}).entity(value).build()).orElseGet(() -> Response.status(404).build());
+        if (result == null) {
+            return Response.status(404).build();
+        }
+        return Response.status({{statusCode}}).entity(result).build();
         {{~else}}
         return Response.status({{statusCode}}).entity(result).build();
         {{~/if}}

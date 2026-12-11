@@ -51,6 +51,10 @@ class CommandOutcomesQuarkusTest {
         assertTrue(impl.contains("@Transactional(dontRollbackOn = {VoidFailedException.class})"), impl);
         assertEquals(1, impl.split("dontRollbackOn").length - 1, impl);
         assertFalse(impl.contains("paymentServiceMapper.asLong"), impl);
+        // optional primitive / Blob returns: Quarkus signatures drop Optional, so the stub returns null
+        assertTrue(impl.contains("public String findReference(Long id)"), impl);
+        assertTrue(impl.contains("public byte[] findSignedReceipt(Long id)"), impl);
+        assertFalse(impl.contains("Optional.empty()"), impl);
         // CO-Q4: an undeclared rejected transition keeps IllegalStateException
         String transitions = Files.readString(Path.of(target, BASE, "core/domain/PaymentTransitions.java"));
         assertTrue(transitions.contains("IllegalStateException"), transitions);
@@ -83,6 +87,11 @@ class CommandOutcomesQuarkusTest {
         assertTrue(controller.contains("return Response.status(200).entity(result).build();"), controller);
         assertTrue(controller.contains(".type(MediaType.APPLICATION_OCTET_STREAM)"), controller);
         assertTrue(controller.contains(".entity(bytes)"), controller);
+        // optional primitive / Blob: null -> 404
+        assertTrue(controller.contains("if (result == null) {"), controller);
+        assertTrue(controller.contains("if (bytes == null) {"), controller);
+        assertFalse(controller.contains(".orElseGet("), controller);
+        assertFalse(controller.contains("bytes.get()"), controller);
     }
 
     @Test

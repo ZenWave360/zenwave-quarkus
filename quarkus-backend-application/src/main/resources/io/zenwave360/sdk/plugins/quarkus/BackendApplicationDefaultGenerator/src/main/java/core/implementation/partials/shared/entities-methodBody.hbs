@@ -9,7 +9,7 @@
 {{~else if (isPrimitiveReturnType method)}}
     // TODO: implement this method
     {{~> (partial '../withEvents')}}
-    return {{#if method.returnTypeIsOptional}}Optional.empty(){{else}}null{{/if}};
+    return null;
 {{!-- from-transition without id, optional return --}}
 {{~else if (and _entity method.transition.from (isFalsy method.paramId) method.returnType method.returnTypeIsOptional)}}
     // TODO CUSTOM_REQUIRED: load the {{_entity.className}} this transition applies to{{#if method.parameter}}, e.g. by a correlation key in the input{{/if}}

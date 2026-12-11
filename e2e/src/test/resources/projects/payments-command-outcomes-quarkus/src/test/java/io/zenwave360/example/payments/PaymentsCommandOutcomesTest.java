@@ -71,6 +71,15 @@ class PaymentsCommandOutcomesTest {
         assertFalse(problem.has("data"), response.body());
     }
 
+    @Test
+    void optionalPrimitiveAndBlobAnswer404WhenNull() throws Exception {
+        // the generated stubs return null (spec:dsl-kotlin/command-outcomes#co-r13)
+        for (String path : new String[] { "payments/1/reference", "payments/1/signed-receipt" }) {
+            var response = http.send(HttpRequest.newBuilder(base.resolve(path)).GET().build(), HttpResponse.BodyHandlers.ofString());
+            assertEquals(404, response.statusCode(), path + " " + response.body());
+        }
+    }
+
     private HttpResponse<String> voidPayment(Long id) throws Exception {
         var request = HttpRequest.newBuilder(base.resolve("payments/" + id + "/void"))
                 .header("Content-Type", "application/json")
