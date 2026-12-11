@@ -171,6 +171,11 @@ public class BackendApplicationQuarkusTemplates extends ProjectTemplates {
         this.addTemplate(this.outputTemplates, "src/main/java", "core/inbound/dtos/InputOrOutput.java",
                 layoutNames.inboundDtosPackage, "{{entity.className}}.java", JAVA, null, false);
 
+        // spec:dsl-kotlin/command-outcomes#co-r12: the SDK exception template as is (plain Java, no framework)
+        this.errorTemplates.add(new TemplateInput(
+                "io/zenwave360/sdk/plugins/BackendApplicationDefaultGenerator/src/main/java/core/inbound/errors/ErrorException.java",
+                "src/main/java/{{asPackageFolder layout.inboundErrorsPackage}}/{{error.exceptionName}}.java", JAVA));
+
         this.addTemplate(this.serviceTemplates, "src/main/java", "core/inbound/Service.java",
                 layoutNames.inboundPackage, "{{service.name}}.java", JAVA, null, false);
         this.addTemplate(this.serviceTemplates, "src/main/java", "core/implementation/{{style}}/ServiceImpl.java",

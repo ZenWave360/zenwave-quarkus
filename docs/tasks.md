@@ -26,6 +26,7 @@ Design: `docs/001-target-stack.md` and `docs/quarkus-customization.md`.
 - [x] Remaining backend target files from the list, including MapStruct `componentModel = cdi` and the in-process CDI event templates.
 - [x] `OpenAPIControllersQuarkusTemplates` and a unit test that emits `{{serviceName}}ApiController.java` from `openapi/openapi.yml`.
 - [x] `QuarkusHttpTestTemplates` and a unit test that emits one `@QuarkusTest` class using JDK `HttpClient`.
+- [x] Command results (CO/F1): error exceptions (SDK template), `@throws`, `dontRollbackOn` for `@commitOn`, primitive and `Blob` returns, Problem Details mappers. `CommandOutcomesQuarkusTest`, incl. CO-R8.
 
 ## asyncapi-quarkus
 
@@ -43,6 +44,7 @@ Design: `docs/001-target-stack.md` and `docs/quarkus-customization.md`.
 - [x] `order-fulfillment-quarkus`: `quarkus create` 3.40.1 app, generated via `zenwave-sdk-maven-plugin` (profile `zenwave`), hand-finished, Dev Services tests green.
 - [x] Template fixes found by it: natural-id finder impl, `@TestTransaction` repository ITs, business-flow var names, `@Vetoed` in-memory producer, auditing, value-object equality.
 - [x] Remove leftover Kotlin templates; `NoKotlinTemplatesTest` guards it.
+- [x] `payments-command-outcomes-quarkus`: `@commitOn` commits `VOID_FAILED`, 409 Problem Details with `data`, 404 without.
 - [x] Moved into `e2e/src/test/resources/projects/`; `customer-address-relational` rebuilt on the same scaffold. Both run their `zenwave` profile from the e2e tests (`ScaffoldProject`).
 - [x] Scaffold origin documented: `docs/e2e-scaffold.md`.
 - [x] ZDL passed as `configOptions/zdlFile` only (no deprecated `zdlFiles`).
@@ -56,5 +58,5 @@ Design: `docs/001-target-stack.md` and `docs/quarkus-customization.md`.
 - [ ] Assessment leftovers: L2 `@Cache` opt-in, prod config without default credentials, paging `ORDER BY`, delete of missing id, 200 vs 201 on pay/ship/cancel, message assertions in `@QuarkusTest`, observability.
 - [ ] Upstream: provider-side command consumer service impl not generated (only `apis { asyncapi }` + `implementEventListeners`); `Headers._runtimeheaders` package-private.
 - [ ] Fix upstream `GeneratorMojo`: `.zdl` inputSpec double `file:` URI; mojo `zdlFile` param maps to deprecated `zdlFiles`. Drop the scaffold placeholder after.
-- [ ] JAX-RS exception mappers as generated (or documented) output, now hand-written in order-fulfillment.
+- [x] JAX-RS exception mappers for ZDL errors: generated `ErrorsExceptionMappers` (Problem Details), e2e `payments-command-outcomes-quarkus`. `NoSuchElementException`/`InvalidStateTransitionException` mappers stay hand-written in order-fulfillment.
 - [ ] Scaffold quality: `ServiceMapper` comments (`PayOrderInputnull-Order`), `ZDLToOpenAPI` examples ignore `maxLength`, `data.sql` is an LLM prompt, not SQL, JPA fixtures hold only id/version.

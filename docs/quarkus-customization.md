@@ -55,6 +55,7 @@ Imperative JPA only. Paths sit under the layout package the official templates a
 | `<base>/{{entity.className}}RepositoryImpl.java` | each entity, infrastructure `EntityManager` bean |
 | `<base>/{{enum.name}}.java` | each domain, input, and event enum |
 | `<base>/{{inputOrOutput.className}}.java` | each input and output |
+| `<base>/{{error.exceptionName}}.java` | each ZDL error a method declares, in `layout.inboundErrorsPackage`; the SDK template as is |
 | `<base>/{{service.name}}.java` | each inbound service |
 | `<base>/{{service.name}}Impl.java` | each service implementation |
 | `<base>/{{service.name}}Mapper.java` | each service |
@@ -83,6 +84,8 @@ Imperative JPA only. Paths sit under the layout package the official templates a
 | `src/test/resources/data/jpa/{{entity.name}}/1.json` | each entity |
 | `src/test/resources/data.sql` | JPA, when the official template would emit it |
 
+Command results (spec:dsl-kotlin/command-outcomes): service methods carry `@throws` javadoc; a method with `@commitOn` gets `@Transactional(dontRollbackOn = {...})` (`jakarta.transaction`) over the class-level `@Transactional`; primitive returns get a `return null` stub; `Blob` returns are `byte[]`, served as `application/octet-stream`. A rejected undeclared transition still throws `IllegalStateException`.
+
 `{{entity.className}}RepositoryImpl.java` is the Quarkus addition. The official Java templates and the Kotlin customization extend Spring Data and do not emit a repository implementation.
 
 These templates are not registered: MongoDB entities, repositories, fixtures, and Docker initializer; reactive repositories; Modulith metadata.
@@ -97,6 +100,7 @@ These templates are not registered: MongoDB entities, repositories, fixtures, an
 | `<base>/BaseMapper.java` | once, web mappers |
 | `<base>/{{serviceName}}DTOsMapper.java` | each service |
 | `<base>/{{serviceName}}ApiController.java` | each service |
+| `<base>/ErrorsExceptionMappers.java` | ZDL errors declared; one `@ServerExceptionMapper` per error, Problem Details (`application/problem+json`) |
 | `<base>/{{serviceName}}ApiControllerTest.java` | `includeControllerTests` |
 
 ## HTTP test target files

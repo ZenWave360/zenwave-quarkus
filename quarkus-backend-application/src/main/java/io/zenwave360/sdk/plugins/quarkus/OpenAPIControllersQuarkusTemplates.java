@@ -1,7 +1,9 @@
 package io.zenwave360.sdk.plugins.quarkus;
 
 import io.zenwave360.sdk.generators.Generator;
+import io.zenwave360.sdk.plugins.ErrorsHandlerTemplates;
 import io.zenwave360.sdk.plugins.OpenAPIControllersGenerator;
+import io.zenwave360.sdk.templating.TemplateInput;
 import io.zenwave360.sdk.utils.JSONPath;
 import io.zenwave360.sdk.zdl.ProjectTemplates;
 import io.zenwave360.sdk.zdl.layouts.ProjectLayout;
@@ -21,7 +23,15 @@ import static io.zenwave360.sdk.templating.OutputFormatType.JAVA;
  * ({@code OpenAPIControllersKotlinTemplates}), with {@code web/jaxrs} instead of {@code web/{{webFlavor}}}.
  * Generated sources are Java.
  */
-public class OpenAPIControllersQuarkusTemplates extends ProjectTemplates {
+public class OpenAPIControllersQuarkusTemplates extends ProjectTemplates implements ErrorsHandlerTemplates {
+
+    /** spec:dsl-kotlin/command-outcomes#co-r15: rendered once, with {@code errors}, when the operations have ZDL errors. */
+    public List<TemplateInput> errorsHandlerTemplates = new ArrayList<>();
+
+    @Override
+    public List<TemplateInput> getErrorsHandlerTemplates() {
+        return errorsHandlerTemplates;
+    }
 
     public boolean includeControllerTests = true;
 
@@ -42,6 +52,8 @@ public class OpenAPIControllersQuarkusTemplates extends ProjectTemplates {
                 layoutNames.adaptersWebMappersPackage, "{{serviceName}}DTOsMapper.java", JAVA, null, true);
         this.addTemplate(this.serviceTemplates, "src/main/java", "web/jaxrs/ServiceApiController.java",
                 layoutNames.adaptersWebPackage, "{{serviceName}}ApiController.java", JAVA, null, false);
+        this.addTemplate(this.errorsHandlerTemplates, "src/main/java", "web/jaxrs/ErrorsExceptionMappers.java",
+                layoutNames.adaptersWebPackage, "ErrorsExceptionMappers.java", JAVA, null, false);
         this.addTemplate(this.serviceTemplates, "src/test/java", "web/jaxrs/ServiceApiControllerTest.java",
                 layoutNames.adaptersWebPackage, "{{serviceName}}ApiControllerTest.java", JAVA, skipControllerTests, true);
     }

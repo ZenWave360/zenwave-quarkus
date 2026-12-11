@@ -74,8 +74,9 @@ public class OpenAPIControllersQuarkusHelpers {
         if (Boolean.TRUE.equals(serviceOperation.get("returnTypeIsOptional"))) {
             return true;
         }
-        if (Boolean.TRUE.equals(serviceOperation.get("isBinaryDownload"))) {
-            return true;
+        if (Boolean.TRUE.equals(serviceOperation.get("isBinaryDownload")) || Boolean.TRUE.equals(serviceOperation.get("isBlobResponse"))
+                || Boolean.TRUE.equals(serviceOperation.get("isPrimitiveResponse"))) {
+            return true; // spec:dsl-kotlin/command-outcomes#co-r13
         }
         if (!"200".equals(String.valueOf(serviceOperation.get("statusCode")))) {
             return true;
